@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Summit Forecast</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg:     #AAB9AE;
+    --card:   #933B5B;
+    --pink:   #B5729A;
+    --cream:  #fdf6f0;
+    --muted:  rgba(253,246,240,0.55);
+    --ink:    #2a1020;
+  }
+  html, body {
+    min-height: 100vh;
+    background: var(--bg);
+    font-family: 'Jost', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1.25rem;
+  }
+  .page { width: 100%; max-width: 380px; }
+
+  /* CARD */
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 2rem 1.75rem;
+    position: relative;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  /* ornaments */
+  .ornament-top {
+    text-align: center;
+    font-size: 22px;
+    letter-spacing: 0.5em;
+    color: rgba(253,246,240,0.5);
+    margin-bottom: 1.5rem;
+    line-height: 1;
+  }
+  .ornament-top span {
+    font-size: 13px;
+    letter-spacing: 0.3em;
+    vertical-align: middle;
+    color: rgba(253,246,240,0.35);
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid rgba(253,246,240,0.18);
+    margin: 1.25rem 0;
+  }
+
+  .fortune {
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    font-style: italic;
+    line-height: 1.65;
+    color: var(--cream);
+    text-align: center;
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ml-phrase {
+    font-size: 10px;
+    font-weight: 300;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .lucky-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 1.25rem;
+  }
+  .lucky-label {
+    font-size: 10px;
+    font-weight: 300;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .lucky-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--cream);
+  }
+
+  .ornament-bottom {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 18px;
+    letter-spacing: 0.45em;
+    color: rgba(253,246,240,0.35);
+    line-height: 1;
+  }
+
+  .new-btn {
+    display: block;
+    width: 100%;
+    margin-top: 1.25rem;
+    padding: 11px;
+    background: transparent;
+    border: 1px solid rgba(253,246,240,0.25);
+    border-radius: 8px;
+    font-family: 'Jost', sans-serif;
+    font-size: 10.5px;
+    font-weight: 300;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--cream);
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .new-btn:hover { background: rgba(253,246,240,0.08); }
+  .new-btn:active { transform: scale(0.98); }
+
+  /* CONNECT SECTION */
+  .connect {
+    margin-top: 1.5rem;
+    animation: fadeUp 0.5s 0.1s ease both;
+  }
+
+  /* icons row — half page each */
+  .connect-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+  .connect-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 1.1rem 0.5rem;
+    background: var(--card);
+    border-radius: 14px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .connect-link:hover { background: #7a2f4a; transform: translateY(-2px); }
+  .connect-link:active { transform: scale(0.97); }
+  .link-label {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cream);
+  }
+  .link-handle {
+    font-size: 10px;
+    font-weight: 300;
+    color: rgba(253,246,240,0.55);
+    letter-spacing: 0.04em;
+  }
+
+  .tagline {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-style: italic;
+    color: var(--ink);
+    opacity: 0.7;
+    margin-bottom: 0.9rem;
+  }
+
+  .name-block {
+    text-align: center;
+  }
+  .name-main {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .name-role {
+    font-size: 10px;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(42,16,32,0.55);
+    margin-top: 5px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="card">
+    <div class="ornament-top">
+      ✦ <span>— ◈ —</span> ✦
+      <div style="font-size:11px;letter-spacing:0.28em;color:rgba(253,246,240,0.3);margin-top:6px;font-family:'Jost',sans-serif;font-weight:300;text-transform:uppercase;">Summit Forecast</div>
+    </div>
+
+    <hr class="divider">
+    <p class="fortune" id="fortune"></p>
+    <hr class="divider">
+
+    <p class="ml-phrase" id="mlPhrase"></p>
+
+    <div class="lucky-row">
+      <span class="lucky-label">Lucky number</span>
+      <span class="lucky-num" id="luckyNum"></span>
+    </div>
+
+    <div class="ornament-bottom">✦ &nbsp; ✧ &nbsp; ✦</div>
+
+    <button class="new-btn" onclick="draw()">draw another fortune</button>
+  </div>
+
+  <div class="connect">
+    <div class="connect-links">
+      <a class="connect-link" href="https://github.com/yourusername" target="_blank">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="rgba(253,246,240,0.85)"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        <span class="link-label">GitHub</span>
+        <span class="link-handle">yourusername</span>
+      </a>
+      <a class="connect-link" href="https://linkedin.com/in/yourusername" target="_blank">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="rgba(253,246,240,0.85)"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        <span class="link-label">LinkedIn</span>
+        <span class="link-handle">yourusername</span>
+      </a>
+    </div>
+
+    <p class="tagline">Liked your result? Connect with the fortune teller.</p>
+
+    <div class="name-block">
+      <div class="name-main">Moksha Smruthi Morapakula</div>
+      <div class="name-role">Data Analysis &amp; Machine Learning</div>
+    </div>
+  </div>
+
+</div>
+<script>
+const fortunes = [
+  { lucky_number: 3,  fortune: "A hallway conversation will become a meaningful opportunity.", ml_phrase: "Signal often arrives before certainty." },
+  { lucky_number: 8,  fortune: "You will hear a problem today that matches your strongest skill.", ml_phrase: "Good models begin with the right features." },
+  { lucky_number: 13, fortune: "A connection today will shorten the distance to your next step.", ml_phrase: "Small links can change the graph." },
+  { lucky_number: 21, fortune: "You will notice a hidden pattern before anyone else does.", ml_phrase: "Patterns reveal themselves to patient eyes." },
+  { lucky_number: 34, fortune: "A quick introduction will grow into something lasting.", ml_phrase: "Early signals are often the strongest." },
+  { lucky_number: 5,  fortune: "A small choice today will compound into a bigger result.", ml_phrase: "Incremental gains scale over time." },
+  { lucky_number: 11, fortune: "You will be remembered for a detail others missed.", ml_phrase: "Outliers are where the story begins." },
+  { lucky_number: 17, fortune: "An idea you set aside will return at the right time.", ml_phrase: "Timing can matter more than complexity." },
+  { lucky_number: 24, fortune: "You will find clarity in a conversation that seemed ordinary.", ml_phrase: "Useful signal hides inside noisy data." },
+  { lucky_number: 42, fortune: "Someone you meet today will open a door soon.", ml_phrase: "The right node changes the whole network." },
+  { lucky_number: 6,  fortune: "A stalled question will resolve after one good prompt.", ml_phrase: "Well-framed questions improve every model." },
+  { lucky_number: 14, fortune: "You will recognize a scalable idea before it sounds impressive.", ml_phrase: "Simplicity generalizes better than noise." },
+  { lucky_number: 22, fortune: "A useful pattern will repeat itself in two different moments.", ml_phrase: "If it repeats, it is worth modeling." },
+  { lucky_number: 31, fortune: "The right person will be one layer deeper than expected.", ml_phrase: "Look beyond the first cluster." },
+  { lucky_number: 47, fortune: "Someone will remember your work because of one specific detail.", ml_phrase: "Interpretability builds trust." },
+  { lucky_number: 9,  fortune: "A simple demonstration will carry more weight than a long explanation.", ml_phrase: "Evidence beats assumptions." },
+  { lucky_number: 16, fortune: "You will make the right tradeoff under pressure.", ml_phrase: "Bias and variance both need balance." },
+  { lucky_number: 27, fortune: "An unexpected question will become your strongest answer.", ml_phrase: "Edge cases sharpen the model." },
+  { lucky_number: 38, fortune: "You will leave with a clearer roadmap than you arrived with.", ml_phrase: "Direction improves with each iteration." },
+  { lucky_number: 50, fortune: "Fortune will favor your instinct to keep it simple.", ml_phrase: "The cleanest baseline often wins." },
+  { lucky_number: 4,  fortune: "You will hear the word AI more times than expected.", ml_phrase: "Not every prediction needs a neural net." },
+  { lucky_number: 12, fortune: "A live demo will fail briefly, then recover gracefully.", ml_phrase: "Resilience matters more than perfection." },
+  { lucky_number: 18, fortune: "You will nod at a term now and understand it later.", ml_phrase: "Learning curves are still progress." },
+  { lucky_number: 29, fortune: "Coffee will improve one decision and inspire another.", ml_phrase: "Feature importance: caffeine." },
+  { lucky_number: 36, fortune: "A chance conversation will outperform a scheduled one.", ml_phrase: "Serendipity is a hidden variable." },
+  { lucky_number: 44, fortune: "You will overhear one sentence worth remembering.", ml_phrase: "Good data often arrives unannounced." },
+  { lucky_number: 53, fortune: "A side project mention will unlock a serious conversation.", ml_phrase: "Artifacts are stronger than claims." },
+  { lucky_number: 61, fortune: "Someone will ask what you build, and your answer will land.", ml_phrase: "Clear outputs come from clear thinking." },
+  { lucky_number: 72, fortune: "You will recognize a future collaborator before the day ends.", ml_phrase: "Compatibility is a measurable signal." },
+  { lucky_number: 84, fortune: "An idea you share casually will return as an opportunity.", ml_phrase: "Good ideas propagate through networks." },
+  { lucky_number: 7,  fortune: "Today will compile into momentum.", ml_phrase: "Progress is just repeated inference." },
+  { lucky_number: 15, fortune: "A hidden dependency will become obvious at the right time.", ml_phrase: "Most failures are upstream." },
+  { lucky_number: 23, fortune: "You will choose a path that scales better than expected.", ml_phrase: "Generalization is the real goal." },
+  { lucky_number: 33, fortune: "A useful abstraction will reveal itself in plain sight.", ml_phrase: "Abstraction reduces variance." },
+  { lucky_number: 41, fortune: "You will leave one conversation with a deployable next step.", ml_phrase: "Action is the final layer." },
+  { lucky_number: 52, fortune: "A question today will save you time next week.", ml_phrase: "Early feedback lowers error." },
+  { lucky_number: 63, fortune: "A tiny shift in thinking will remove major friction.", ml_phrase: "Small parameter changes can move outcomes." },
+  { lucky_number: 71, fortune: "The right opportunity will look ordinary at first.", ml_phrase: "Weak signals can still be true." },
+  { lucky_number: 80, fortune: "You will get useful feedback from an unexpected source.", ml_phrase: "Validation rarely comes from one split." },
+  { lucky_number: 91, fortune: "By the end of the day, your next move will be obvious.", ml_phrase: "Convergence starts with enough data." },
+  { lucky_number: 10, fortune: "A low-key intro will turn into a high-impact thread.", ml_phrase: "The shortest path is not always visible." },
+  { lucky_number: 20, fortune: "You will spot a flaw in an idea before it spreads.", ml_phrase: "Error analysis saves future effort." },
+  { lucky_number: 28, fortune: "A clear explanation will open a difficult door.", ml_phrase: "Interpretability is a superpower." },
+  { lucky_number: 39, fortune: "An unexpected detail will make your work memorable.", ml_phrase: "Tiny features can carry big weight." },
+  { lucky_number: 48, fortune: "One good question will beat ten quick answers.", ml_phrase: "The objective function matters." },
+  { lucky_number: 57, fortune: "A useful pattern will emerge before lunch.", ml_phrase: "Clusters form where meaning overlaps." },
+  { lucky_number: 64, fortune: "You will leave with one idea worth building this week.", ml_phrase: "A strong baseline is enough to start." },
+  { lucky_number: 76, fortune: "Someone will remember your project because it solved a real pain.", ml_phrase: "Prediction matters only if it helps people." },
+  { lucky_number: 87, fortune: "A conversation today will quietly change your roadmap.", ml_phrase: "Models improve when assumptions update." },
+  { lucky_number: 98, fortune: "You will end the day with more signal than noise.", ml_phrase: "Clarity is a form of accuracy." },
+  { lucky_number: 1,  fortune: "A pleasant surprise is waiting for you today.", ml_phrase: "Some outcomes are better than forecast." },
+  { lucky_number: 25, fortune: "You will find something useful you were not looking for.", ml_phrase: "Discovery often starts as noise." },
+  { lucky_number: 32, fortune: "The day will shift in your favor at the right moment.", ml_phrase: "Momentum can change after one update." },
+  { lucky_number: 43, fortune: "A small detail will stand out and matter.", ml_phrase: "Features shape the outcome." },
+  { lucky_number: 51, fortune: "You will gain more than you expected from one interaction.", ml_phrase: "High-impact data points are rare and valuable." },
+  { lucky_number: 60, fortune: "Something simple will prove unexpectedly powerful.", ml_phrase: "Linear models still solve real problems." },
+  { lucky_number: 69, fortune: "You will walk away with something genuinely useful.", ml_phrase: "Practicality is the best metric." },
+  { lucky_number: 77, fortune: "A moment today will stay with you longer than planned.", ml_phrase: "Some signals persist across time." },
+  { lucky_number: 88, fortune: "You will notice something important before others do.", ml_phrase: "Early detection changes outcomes." },
+  { lucky_number: 99, fortune: "You will take something meaningful from today.", ml_phrase: "Insight is the highest-value output." }
+];
+let last = -1;
+function draw() {
+  let i;
+  do { i = Math.floor(Math.random() * fortunes.length); } while (i === last && fortunes.length > 1);
+  last = i;
+  const f = fortunes[i];
+  document.getElementById('fortune').textContent = f.fortune;
+  document.getElementById('mlPhrase').textContent = f.ml_phrase;
+  document.getElementById('luckyNum').textContent = f.lucky_number;
+}
+draw();
+</script>
+</body>
+</html>
